@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FFFDF9;
+    color: #1E1B22;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Delightful Tactile UI Utilities */
+.btn-tactile {
+  box-shadow: 3px 3px 0px 0px #1E1B22;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-tactile:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #1E1B22;
+}
+.btn-tactile:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #1E1B22;
+}
+
+.card-tactile {
+  border: 2px solid #1E1B22;
+  box-shadow: 4px 4px 0px 0px #1E1B22;
+}
+
+.pill-glow-pink {
+  background: linear-gradient(135deg, #FFE8EF 0%, #FFD1DF 100%);
+  border: 1.5px solid #FF759B;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF9;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB6C1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FB4F7D;
+}

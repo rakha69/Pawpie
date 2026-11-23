@@ -1,0 +1,266 @@
+<svg viewBox="0 0 1400 930" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css">
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1E1B22;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 1500px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E1B22;
+      letter-spacing: -0.5px;
+    }
+    .header h1 span { color: #FB4F7D; }
+    .header p {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .diagram-container {
+      position: relative;
+      width: 1440px;
+      height: 980px;
+      background: #FFFDF9;
+      border: 3px solid #1E1B22;
+      border-radius: 28px;
+      box-shadow: 8px 8px 0px #1E1B22;
+      padding: 24px;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+    .system-title {
+      font-size: 16px;
+      font-weight: 800;
+      fill: #1E1B22;
+      letter-spacing: 1px;
+    }
+    .actor-label {
+      font-size: 14px;
+      font-weight: 800;
+      fill: #1E1B22;
+      text-anchor: middle;
+    }
+    .actor-sub {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #64748B;
+      text-anchor: middle;
+    }
+    .usecase-text {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #1E1B22;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .rel-text {
+      font-size: 10px;
+      font-weight: 700;
+      fill: #FB4F7D;
+      text-anchor: middle;
+      background: white;
+    }
+  
+</style>
+</defs>
+<rect x="0" y="0" width="1400" height="930" fill="#FFFDF9" rx="20"/>
+
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E1B22" />
+        </marker>
+        <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB4F7D" />
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+          <feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#1E1B22" />
+        </filter>
+      </defs>
+
+      <!-- System Boundary -->
+      <rect x="250" y="20" width="900" height="890" rx="24" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+      <text x="700" y="52" text-anchor="middle" class="system-title">BOUNDED CONTEXT: SISTEM INFORMASI PAWPIE (SiPetCare)</text>
+
+      <!-- ACTOR 1: PET OWNER (Left) -->
+      <g transform="translate(110, 420)">
+        <!-- Actor Stick Figure -->
+        <circle cx="0" cy="-45" r="18" fill="#FFD1DF" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="-27" x2="0" y2="15" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="-28" y1="-10" x2="28" y2="-10" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="-22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <!-- Badge -->
+        <rect x="-65" y="65" width="130" height="42" rx="12" fill="#FFE4EC" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="82" class="actor-label">Pet Owner</text>
+        <text x="0" y="97" class="actor-sub">(Pelanggan / Customer)</text>
+      </g>
+
+      <!-- ACTOR 2: GROOMER (Right Top) -->
+      <g transform="translate(1280, 220)">
+        <circle cx="0" cy="-45" r="18" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="-27" x2="0" y2="15" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="-28" y1="-10" x2="28" y2="-10" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="-22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <rect x="-65" y="65" width="130" height="42" rx="12" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="82" class="actor-label">Groomer</text>
+        <text x="0" y="97" class="actor-sub">(Stylist &amp; Terapis)</text>
+      </g>
+
+      <!-- ACTOR 3: ADMIN KASIR (Right Bottom) -->
+      <g transform="translate(1280, 680)">
+        <circle cx="0" cy="-45" r="18" fill="#FEF08A" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="-27" x2="0" y2="15" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="-28" y1="-10" x2="28" y2="-10" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="-22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <line x1="0" y1="15" x2="22" y2="52" stroke="#1E1B22" stroke-width="2.5" />
+        <rect x="-65" y="65" width="130" height="42" rx="12" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="82" class="actor-label">Admin Kasir</text>
+        <text x="0" y="97" class="actor-sub">(Super Admin &amp; POS)</text>
+      </g>
+
+      <!-- USE CASE OVALS -->
+      <!-- Column 1: Customer Facing (x=410) -->
+      <!-- UC-01: Autentikasi -->
+      <g transform="translate(410, 100)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FFFDF9" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-01: Login &amp; Registrasi Akun</text>
+      </g>
+      <!-- UC-02: Kelola Anabul -->
+      <g transform="translate(410, 180)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FFFDF9" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-02: Kelola Profil Anabul Saya</text>
+      </g>
+      <!-- UC-03: Booking Grooming -->
+      <g transform="translate(410, 260)">
+        <ellipse cx="0" cy="0" rx="125" ry="28" fill="#FFD1DF" stroke="#1E1B22" stroke-width="2.2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-03: Reservasi Booking Spa</text>
+      </g>
+      <!-- UC-04: Lock Slot -->
+      <g transform="translate(710, 230)">
+        <ellipse cx="0" cy="0" rx="120" ry="25" fill="#FFFDF9" stroke="#1E1B22" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="0" y="0" class="usecase-text">UC-04: Kunci Kuota Slot (10 Menit)</text>
+      </g>
+      <!-- UC-05: Payment Gateway -->
+      <g transform="translate(710, 310)">
+        <ellipse cx="0" cy="0" rx="120" ry="25" fill="#FFFDF9" stroke="#1E1B22" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="0" y="0" class="usecase-text">UC-05: Bayar Gateway (QRIS/VA)</text>
+      </g>
+      <!-- UC-06: Live Tracker -->
+      <g transform="translate(410, 420)">
+        <ellipse cx="0" cy="0" rx="125" ry="28" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2.2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-06: Pantau Live Tracker Real-Time</text>
+      </g>
+      <!-- UC-07: Reschedule -->
+      <g transform="translate(710, 420)">
+        <ellipse cx="0" cy="0" rx="115" ry="24" fill="#FFFDF9" stroke="#1E1B22" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="0" y="0" class="usecase-text">UC-07: Reschedule Jadwal Antrean</text>
+      </g>
+      <!-- UC-08: Cancel &amp; Refund -->
+      <g transform="translate(710, 490)">
+        <ellipse cx="0" cy="0" rx="115" ry="24" fill="#FFFDF9" stroke="#1E1B22" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="0" y="0" class="usecase-text">UC-08: Batalkan &amp; 100% Refund Dana</text>
+      </g>
+      <!-- UC-09: Riwayat Saya -->
+      <g transform="translate(410, 560)">
+        <ellipse cx="0" cy="0" rx="125" ry="26" fill="#FFFDF9" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-09: Cek Riwayat Pesanan &amp; Refund</text>
+      </g>
+      <!-- UC-10: Belanja E-Catalog -->
+      <g transform="translate(410, 650)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FFFDF9" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-10: Belanja Produk Petshop</text>
+      </g>
+
+      <!-- Column 2: Groomer &amp; Admin (x=1000) -->
+      <!-- UC-11: Kanban Board -->
+      <g transform="translate(1000, 140)">
+        <ellipse cx="0" cy="0" rx="125" ry="26" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-11: Kelola Papan Kanban Salon</text>
+      </g>
+      <!-- UC-12: Update Status &amp; Steps -->
+      <g transform="translate(1000, 220)">
+        <ellipse cx="0" cy="0" rx="125" ry="26" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-12: Update Tahapan &amp; Siap Jemput</text>
+      </g>
+      <!-- UC-13: Verifikasi POS -->
+      <g transform="translate(1000, 590)">
+        <ellipse cx="0" cy="0" rx="125" ry="26" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-13: Verifikasi Kasir POS</text>
+      </g>
+      <!-- UC-14: Cetak Struk -->
+      <g transform="translate(1000, 670)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-14: Cetak Struk / Nota Gabungan</text>
+      </g>
+      <!-- UC-15: Kontrol Stok -->
+      <g transform="translate(1000, 750)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-15: Kelola Inventori &amp; Alert Stok</text>
+      </g>
+      <!-- UC-16: Kuota Slot -->
+      <g transform="translate(1000, 830)">
+        <ellipse cx="0" cy="0" rx="120" ry="26" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" filter="url(#shadow)" />
+        <text x="0" y="0" class="usecase-text">UC-16: Atur Kuota Slot Waktu Harian</text>
+      </g>
+
+      <!-- ACTOR ASSOCIATIONS (Lines) -->
+      <!-- Pet Owner Lines -->
+      <line x1="175" y1="410" x2="290" y2="110" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="175" y1="420" x2="290" y2="180" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="175" y1="430" x2="285" y2="260" stroke="#FB4F7D" stroke-width="2" />
+      <line x1="175" y1="440" x2="285" y2="420" stroke="#22C55E" stroke-width="2" />
+      <line x1="175" y1="450" x2="290" y2="560" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="175" y1="460" x2="290" y2="650" stroke="#1E1B22" stroke-width="1.8" />
+
+      <!-- Groomer Lines -->
+      <line x1="1215" y1="210" x2="1125" y2="150" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="1215" y1="220" x2="1125" y2="220" stroke="#22C55E" stroke-width="2" />
+      <line x1="1215" y1="230" x2="535" y2="420" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,3" />
+
+      <!-- Admin Kasir Lines -->
+      <line x1="1215" y1="670" x2="1125" y2="590" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="1215" y1="680" x2="1120" y2="670" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="1215" y1="690" x2="1120" y2="750" stroke="#1E1B22" stroke-width="1.8" />
+      <line x1="1215" y1="700" x2="1120" y2="830" stroke="#1E1B22" stroke-width="1.8" />
+
+      <!-- RELATIONSHIPS: <<include>> &amp; <<extend>> -->
+      <!-- UC-03 include UC-04 -->
+      <line x1="535" y1="250" x2="595" y2="240" stroke="#FB4F7D" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-pink)" />
+      <text x="565" y="235" class="rel-text">&lt;&lt;include&gt;&gt;</text>
+
+      <!-- UC-03 include UC-05 -->
+      <line x1="535" y1="275" x2="595" y2="295" stroke="#FB4F7D" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-pink)" />
+      <text x="565" y="300" class="rel-text">&lt;&lt;include&gt;&gt;</text>
+
+      <!-- UC-06 extend UC-07 -->
+      <line x1="595" y1="420" x2="535" y2="420" stroke="#1E1B22" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <text x="565" y="412" class="rel-text">&lt;&lt;extend&gt;&gt;</text>
+
+      <!-- UC-06 extend UC-08 -->
+      <line x1="595" y1="475" x2="535" y2="445" stroke="#1E1B22" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <text x="575" y="470" class="rel-text">&lt;&lt;extend&gt;&gt;</text>
+
+      <!-- UC-12 connects to UC-06 -->
+      <path d="M 875 220 L 750 220 L 750 380 L 530 410" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+      <rect x="680" y="340" width="140" height="20" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1" />
+      <text x="750" y="354" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">Sinkronisasi Real-Time</text>
+    
+</svg>

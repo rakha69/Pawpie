@@ -1,0 +1,375 @@
+<svg viewBox="0 0 1440 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css">
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1E1B22;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 1550px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E1B22;
+      letter-spacing: -0.5px;
+    }
+    .header h1 span { color: #FB4F7D; }
+    .header p {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .diagram-container {
+      width: 1480px;
+      height: 1020px;
+      background: #FFFDF9;
+      border: 3px solid #1E1B22;
+      border-radius: 28px;
+      box-shadow: 8px 8px 0px #1E1B22;
+      padding: 24px;
+      position: relative;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+    .table-title {
+      font-size: 13px;
+      font-weight: 900;
+      fill: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+    .col-pk {
+      font-size: 11px;
+      font-weight: 800;
+      fill: #DC2626;
+    }
+    .col-fk {
+      font-size: 11px;
+      font-weight: 800;
+      fill: #2563EB;
+    }
+    .col-name {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #1E1B22;
+    }
+    .col-type {
+      font-size: 10px;
+      font-weight: 500;
+      fill: #64748B;
+      text-anchor: end;
+      font-family: monospace;
+    }
+    .cardinality-text {
+      font-size: 11px;
+      font-weight: 800;
+      fill: #FB4F7D;
+      background: #FFFFFF;
+    }
+  
+</style>
+</defs>
+<rect x="0" y="0" width="1440" height="960" fill="#FFFDF9" rx="20"/>
+
+      <defs>
+        <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+          <feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#1E1B22" />
+        </filter>
+        <marker id="circle-end" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+          <circle cx="5" cy="5" r="4" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        </marker>
+        <marker id="crow-end" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 1 L 10 6 L 0 11 M 10 1 L 10 11" fill="none" stroke="#1E1B22" stroke-width="2" />
+        </marker>
+      </defs>
+
+      <!-- ENTITY 1: USERS (x=50, y=60) -->
+      <g transform="translate(50, 60)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="230" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#FB4F7D" />
+        <text x="12" y="24" class="table-title">USERS (Pengguna / Aktor)</text>
+        
+        <!-- Cols -->
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+        
+        <text x="38" y="85" class="col-name">name</text>
+        <text x="228" y="85" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="110" class="col-name">email</text>
+        <text x="228" y="110" class="col-type">VARCHAR(100) [U]</text>
+
+        <text x="38" y="135" class="col-name">phone</text>
+        <text x="228" y="135" class="col-type">VARCHAR(20)</text>
+
+        <text x="38" y="160" class="col-name">role</text>
+        <text x="228" y="160" class="col-type">ENUM('C','G','A')</text>
+
+        <text x="38" y="185" class="col-name">stationName</text>
+        <text x="228" y="185" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="210" class="col-name">avatarUrl</text>
+        <text x="228" y="210" class="col-type">TEXT</text>
+      </g>
+
+      <!-- ENTITY 2: PETS (x=50, y=390) -->
+      <g transform="translate(50, 390)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="280" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#3B82F6" />
+        <text x="12" y="24" class="table-title">PETS (Data Profil Anabul)</text>
+        
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="85" class="col-fk">FK</text>
+        <text x="38" y="85" class="col-name">ownerId</text>
+        <text x="228" y="85" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="110" class="col-name">name</text>
+        <text x="228" y="110" class="col-type">VARCHAR(50)</text>
+
+        <text x="38" y="135" class="col-name">species</text>
+        <text x="228" y="135" class="col-type">VARCHAR(30)</text>
+
+        <text x="38" y="160" class="col-name">breed</text>
+        <text x="228" y="160" class="col-type">VARCHAR(50)</text>
+
+        <text x="38" y="185" class="col-name">age</text>
+        <text x="228" y="185" class="col-type">VARCHAR(30)</text>
+
+        <text x="38" y="210" class="col-name">weightKg</text>
+        <text x="228" y="210" class="col-type">FLOAT</text>
+
+        <text x="38" y="235" class="col-name">temperament</text>
+        <text x="228" y="235" class="col-type">VARCHAR(50)</text>
+
+        <text x="38" y="260" class="col-name">allergies</text>
+        <text x="228" y="260" class="col-type">TEXT</text>
+      </g>
+
+      <!-- ENTITY 3: BOOKINGS (Central Table, x=480, y=140) -->
+      <g transform="translate(480, 140)" filter="url(#shadow)">
+        <rect x="0" y="0" width="310" height="490" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 310 0 C 310 0, 310 36, 310 36 L 0 36 Z" fill="#10B981" />
+        <text x="12" y="24" class="table-title">BOOKINGS (Transaksi Reservasi)</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="295" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="85" class="col-fk">FK</text>
+        <text x="38" y="85" class="col-name">customerId</text>
+        <text x="295" y="85" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="110" class="col-fk">FK</text>
+        <text x="38" y="110" class="col-name">petId</text>
+        <text x="295" y="110" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="135" class="col-fk">FK</text>
+        <text x="38" y="135" class="col-name">packageId</text>
+        <text x="295" y="135" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="160" class="col-fk">FK</text>
+        <text x="38" y="160" class="col-name">timeSlot</text>
+        <text x="295" y="160" class="col-type">VARCHAR(10)</text>
+
+        <text x="38" y="185" class="col-name">bookingCode</text>
+        <text x="295" y="185" class="col-type">VARCHAR(30) [U]</text>
+
+        <text x="38" y="210" class="col-name">customerName</text>
+        <text x="295" y="210" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="235" class="col-name">customerPhone</text>
+        <text x="295" y="235" class="col-type">VARCHAR(20)</text>
+
+        <text x="38" y="260" class="col-name">date</text>
+        <text x="295" y="260" class="col-type">DATE</text>
+
+        <text x="38" y="285" class="col-name">packagePrice</text>
+        <text x="295" y="285" class="col-type">DECIMAL(12,2)</text>
+
+        <text x="38" y="310" class="col-name">status</text>
+        <text x="295" y="310" class="col-type">ENUM('QUEUE'..)</text>
+
+        <text x="38" y="335" class="col-name">paymentStatus</text>
+        <text x="295" y="335" class="col-type">ENUM('VERIFIED'..)</text>
+
+        <text x="38" y="360" class="col-name">paymentMethod</text>
+        <text x="295" y="360" class="col-type">VARCHAR(30)</text>
+
+        <text x="38" y="385" class="col-name">groomerName</text>
+        <text x="295" y="385" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="410" class="col-name">rescheduledAt</text>
+        <text x="295" y="410" class="col-type">VARCHAR(30)</text>
+
+        <text x="38" y="435" class="col-name">cancelledAt</text>
+        <text x="295" y="435" class="col-type">VARCHAR(30)</text>
+
+        <text x="38" y="460" class="col-name">refundAmount</text>
+        <text x="295" y="460" class="col-type">DECIMAL(12,2)</text>
+      </g>
+
+      <!-- ENTITY 4: GROOMING_PACKAGES (x=960, y=60) -->
+      <g transform="translate(960, 60)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="200" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#8B5CF6" />
+        <text x="12" y="24" class="table-title">GROOMING_PACKAGES</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="85" class="col-name">name</text>
+        <text x="228" y="85" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="110" class="col-name">subtitle</text>
+        <text x="228" y="110" class="col-type">VARCHAR(150)</text>
+
+        <text x="38" y="135" class="col-name">price</text>
+        <text x="228" y="135" class="col-type">DECIMAL(12,2)</text>
+
+        <text x="38" y="160" class="col-name">durationMinutes</text>
+        <text x="228" y="160" class="col-type">INT</text>
+
+        <text x="38" y="185" class="col-name">speciesAllowed</text>
+        <text x="228" y="185" class="col-type">TEXT</text>
+      </g>
+
+      <!-- ENTITY 5: TIME_SLOTS (x=960, y=340) -->
+      <g transform="translate(960, 340)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="150" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#F59E0B" />
+        <text x="12" y="24" class="table-title">TIME_SLOTS (Kuota Waktu)</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="85" class="col-name">time</text>
+        <text x="228" y="85" class="col-type">VARCHAR(10) [U]</text>
+
+        <text x="38" y="110" class="col-name">quota</text>
+        <text x="228" y="110" class="col-type">INT</text>
+
+        <text x="38" y="135" class="col-name">booked</text>
+        <text x="228" y="135" class="col-type">INT</text>
+      </g>
+
+      <!-- ENTITY 6: GROOMING_STEPS (x=960, y=560) -->
+      <g transform="translate(960, 560)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="180" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#06B6D4" />
+        <text x="12" y="24" class="table-title">GROOMING_STEPS (Tahapan)</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="85" class="col-fk">FK</text>
+        <text x="38" y="85" class="col-name">bookingId</text>
+        <text x="228" y="85" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="110" class="col-name">title</text>
+        <text x="228" y="110" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="135" class="col-name">done</text>
+        <text x="228" y="135" class="col-type">BOOLEAN</text>
+
+        <text x="38" y="160" class="col-name">inProgress</text>
+        <text x="228" y="160" class="col-type">BOOLEAN</text>
+      </g>
+
+      <!-- ENTITY 7: PRODUCTS (x=50, y=720) -->
+      <g transform="translate(50, 720)" filter="url(#shadow)">
+        <rect x="0" y="0" width="240" height="180" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 240 0 C 240 0, 240 36, 240 36 L 0 36 Z" fill="#EC4899" />
+        <text x="12" y="24" class="table-title">PRODUCTS (Katalog Toko)</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="228" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="85" class="col-name">name</text>
+        <text x="228" y="85" class="col-type">VARCHAR(100)</text>
+
+        <text x="38" y="110" class="col-name">category</text>
+        <text x="228" y="110" class="col-type">VARCHAR(50)</text>
+
+        <text x="38" y="135" class="col-name">price</text>
+        <text x="228" y="135" class="col-type">DECIMAL(12,2)</text>
+
+        <text x="38" y="160" class="col-name">stock</text>
+        <text x="228" y="160" class="col-type">INT</text>
+      </g>
+
+      <!-- ENTITY 8: CART_ITEMS / STORE_ORDERS (x=480, y=720) -->
+      <g transform="translate(480, 720)" filter="url(#shadow)">
+        <rect x="0" y="0" width="310" height="180" rx="14" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2.5" />
+        <path d="M 0 0 L 310 0 C 310 0, 310 36, 310 36 L 0 36 Z" fill="#6366F1" />
+        <text x="12" y="24" class="table-title">CART_ITEMS (Pesanan Toko)</text>
+
+        <text x="12" y="60" class="col-pk">PK</text>
+        <text x="38" y="60" class="col-name">id</text>
+        <text x="295" y="60" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="85" class="col-fk">FK</text>
+        <text x="38" y="85" class="col-name">customerId</text>
+        <text x="295" y="85" class="col-type">VARCHAR(36)</text>
+
+        <text x="12" y="110" class="col-fk">FK</text>
+        <text x="38" y="110" class="col-name">productId</text>
+        <text x="295" y="110" class="col-type">VARCHAR(36)</text>
+
+        <text x="38" y="135" class="col-name">quantity</text>
+        <text x="295" y="135" class="col-type">INT</text>
+
+        <text x="38" y="160" class="col-name">subtotal</text>
+        <text x="295" y="160" class="col-type">DECIMAL(12,2)</text>
+      </g>
+
+      <!-- RELATIONSHIP CONNECTING LINES -->
+      <!-- USERS (1) -> PETS (N) -->
+      <path d="M 170 290 L 170 390" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="180" y="345" class="cardinality-text">1 : N</text>
+
+      <!-- USERS (1) -> BOOKINGS (N) -->
+      <path d="M 290 175 L 480 200" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="385" y="180" class="cardinality-text">1 : N</text>
+
+      <!-- PETS (1) -> BOOKINGS (N) -->
+      <path d="M 290 470 L 480 380" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="385" y="440" class="cardinality-text">1 : N</text>
+
+      <!-- GROOMING_PACKAGES (1) -> BOOKINGS (N) -->
+      <path d="M 960 160 L 790 270" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="870" y="210" class="cardinality-text">1 : N</text>
+
+      <!-- TIME_SLOTS (1) -> BOOKINGS (N) -->
+      <path d="M 960 415 L 790 350" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="870" y="390" class="cardinality-text">1 : N</text>
+
+      <!-- BOOKINGS (1) -> GROOMING_STEPS (N) -->
+      <path d="M 790 520 L 960 620" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="870" y="585" class="cardinality-text">1 : N</text>
+
+      <!-- PRODUCTS (1) -> CART_ITEMS (N) -->
+      <path d="M 290 810 L 480 810" fill="none" stroke="#1E1B22" stroke-width="2" marker-start="url(#circle-end)" marker-end="url(#crow-end)" />
+      <text x="385" y="800" class="cardinality-text">1 : N</text>
+    
+</svg>

@@ -1,0 +1,319 @@
+<svg viewBox="0 0 1500 1050" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css">
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1E1B22;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 1600px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E1B22;
+      letter-spacing: -0.5px;
+    }
+    .header h1 span { color: #FB4F7D; }
+    .header p {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .diagram-container {
+      width: 1540px;
+      height: 1100px;
+      background: #FFFDF9;
+      border: 3px solid #1E1B22;
+      border-radius: 28px;
+      box-shadow: 8px 8px 0px #1E1B22;
+      padding: 24px;
+      position: relative;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+    .lane-title {
+      font-size: 14px;
+      font-weight: 900;
+      fill: #1E1B22;
+      text-anchor: middle;
+      letter-spacing: 0.5px;
+    }
+    .node-title {
+      font-size: 11px;
+      font-weight: 800;
+      fill: #1E1B22;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .node-desc {
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .flow-line {
+      stroke: #1E1B22;
+      stroke-width: 2;
+      fill: none;
+    }
+    .label-yes {
+      font-size: 10px;
+      font-weight: 900;
+      fill: #16A34A;
+      background: white;
+    }
+    .label-no {
+      font-size: 10px;
+      font-weight: 900;
+      fill: #DC2626;
+      background: white;
+    }
+  
+</style>
+</defs>
+<rect x="0" y="0" width="1500" height="1050" fill="#FFFDF9" rx="20"/>
+
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E1B22" />
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A" />
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+          <feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#1E1B22" />
+        </filter>
+      </defs>
+
+      <!-- SWIMLANES (4 Columns) -->
+      <!-- Lane 1: Pelanggan (0 to 370) -->
+      <rect x="20" y="20" width="350" height="1000" rx="16" fill="#FFF1F5" stroke="#1E1B22" stroke-width="2" />
+      <rect x="20" y="20" width="350" height="40" rx="16" fill="#FB4F7D" />
+      <text x="195" y="45" class="lane-title" fill="#FFFFFF">1. PELANGGAN (PET OWNER)</text>
+
+      <!-- Lane 2: Sistem PAWPIE (370 to 740) -->
+      <rect x="390" y="20" width="350" height="1000" rx="16" fill="#F8FAFC" stroke="#1E1B22" stroke-width="2" />
+      <rect x="390" y="20" width="350" height="40" rx="16" fill="#64748B" />
+      <text x="565" y="45" class="lane-title" fill="#FFFFFF">2. SISTEM PAWPIE (ENGINE &amp; DB)</text>
+
+      <!-- Lane 3: Groomer (740 to 1110) -->
+      <rect x="760" y="20" width="350" height="1000" rx="16" fill="#F0FDF4" stroke="#1E1B22" stroke-width="2" />
+      <rect x="760" y="20" width="350" height="40" rx="16" fill="#22C55E" />
+      <text x="935" y="45" class="lane-title" fill="#FFFFFF">3. GROOMER STATION (KANBAN)</text>
+
+      <!-- Lane 4: Admin Kasir (1110 to 1480) -->
+      <rect x="1130" y="20" width="350" height="1000" rx="16" fill="#FEFCE8" stroke="#1E1B22" stroke-width="2" />
+      <rect x="1130" y="20" width="350" height="40" rx="16" fill="#EAB308" />
+      <text x="1305" y="45" class="lane-title" fill="#FFFFFF">4. ADMIN KASIR (POS &amp; INVENTORY)</text>
+
+      <!-- NODES -->
+      <!-- Start (Pelanggan) -->
+      <g transform="translate(195, 90)" filter="url(#shadow)">
+        <rect x="-60" y="-18" width="120" height="36" rx="18" fill="#1E1B22" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="0" fill="#FFFFFF" class="node-title">MULAI (START)</text>
+      </g>
+
+      <!-- Step 1: Input Login / Register -->
+      <g transform="translate(195, 160)" filter="url(#shadow)">
+        <rect x="-90" y="-22" width="180" height="44" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Registrasi / Login</text>
+        <text x="0" y="10" class="node-desc">Validasi No. HP +62 &amp; Sandi</text>
+      </g>
+
+      <!-- Step 2: Cek Data Anabul (Decision) -->
+      <g transform="translate(195, 250)" filter="url(#shadow)">
+        <polygon points="0,-28 90,0 0,28 -90,0" fill="#FFE4EC" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Sudah Punya</text>
+        <text x="0" y="8" class="node-desc">Profil Anabul?</text>
+      </g>
+
+      <!-- Step 2b: Form Anabul Baru (Side) -->
+      <g transform="translate(80, 330)" filter="url(#shadow)">
+        <rect x="-55" y="-20" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#1E1B22" stroke-width="1.8" />
+        <text x="0" y="-5" class="node-title">Daftar Anabul</text>
+        <text x="0" y="9" class="node-desc">Nama, Ras, Bobot</text>
+      </g>
+
+      <!-- Step 3: Pilih Paket &amp; Tanggal/Jam -->
+      <g transform="translate(195, 390)" filter="url(#shadow)">
+        <rect x="-95" y="-22" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Pilih Layanan &amp; Jadwal</text>
+        <text x="0" y="10" class="node-desc">Paket Spa &amp; Slot Waktu Kedatangan</text>
+      </g>
+
+      <!-- Step 4: Cek Kuota Slot (Sistem Engine) -->
+      <g transform="translate(565, 390)" filter="url(#shadow)">
+        <polygon points="0,-28 90,0 0,28 -90,0" fill="#E2E8F0" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Kuota Slot</text>
+        <text x="0" y="8" class="node-desc">Tersedia?</text>
+      </g>
+
+      <!-- Step 5: Optimistic Locking 10 Menit -->
+      <g transform="translate(565, 490)" filter="url(#shadow)">
+        <rect x="-105" y="-22" width="210" height="44" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Kunci Kuota 10 Menit</text>
+        <text x="0" y="10" class="node-desc">Optimistic Lock (Cegah Bentrok)</text>
+      </g>
+
+      <!-- Step 6: Payment Gateway Modal (Pelanggan) -->
+      <g transform="translate(195, 490)" filter="url(#shadow)">
+        <rect x="-100" y="-22" width="200" height="44" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Bayar di Payment Gateway</text>
+        <text x="0" y="10" class="node-desc">QRIS, BCA VA, atau GoPay</text>
+      </g>
+
+      <!-- Step 7: Verifikasi Gateway (Decision) -->
+      <g transform="translate(195, 590)" filter="url(#shadow)">
+        <polygon points="0,-28 90,0 0,28 -90,0" fill="#FEF08A" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Pembayaran</text>
+        <text x="0" y="8" class="node-desc">Berhasil?</text>
+      </g>
+
+      <!-- Step 8: Terbitkan Kode Booking (Sistem) -->
+      <g transform="translate(565, 590)" filter="url(#shadow)">
+        <rect x="-105" y="-22" width="210" height="44" rx="10" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Terbitkan Resi (PP-XXXX)</text>
+        <text x="0" y="10" class="node-desc">Status Masuk Antrean (QUEUE)</text>
+      </g>
+
+      <!-- Decision Reschedule/Cancel (Pelanggan) -->
+      <g transform="translate(195, 700)" filter="url(#shadow)">
+        <polygon points="0,-28 90,0 0,28 -90,0" fill="#FFFDF9" stroke="#1E1B22" stroke-width="1.8" />
+        <text x="0" y="-6" class="node-title">Reschedule</text>
+        <text x="0" y="8" class="node-desc">/ Batal Refund?</text>
+      </g>
+
+      <!-- Step Refund &amp; Lepas Kuota (Sistem) -->
+      <g transform="translate(565, 700)" filter="url(#shadow)">
+        <rect x="-100" y="-20" width="200" height="40" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+        <text x="0" y="-5" class="node-title">Kembalikan Dana 100%</text>
+        <text x="0" y="9" class="node-desc">Lepas Kuota &amp; Catat Riwayat Batal</text>
+      </g>
+
+      <!-- Step Groomer Start Grooming (Groomer) -->
+      <g transform="translate(935, 590)" filter="url(#shadow)">
+        <rect x="-100" y="-22" width="200" height="44" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Groomer Ambil Antrean</text>
+        <text x="0" y="10" class="node-desc">Pindah Status: IN_PROGRESS</text>
+      </g>
+
+      <!-- Step Groomer Micro-steps -->
+      <g transform="translate(935, 700)" filter="url(#shadow)">
+        <rect x="-105" y="-24" width="210" height="48" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-8" class="node-title">Pengerjaan Bertahap (1-5)</text>
+        <text x="0" y="8" class="node-desc">Mandi, Pijat, Blower, Ear/Nail</text>
+      </g>
+
+      <!-- Step Live Tracker Sinkronisasi (Pelanggan &amp; Groomer) -->
+      <g transform="translate(565, 800)" filter="url(#shadow)">
+        <rect x="-110" y="-22" width="220" height="44" rx="10" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Live Tracker Ter-update</text>
+        <text x="0" y="10" class="node-desc">Pemilik Melihat Progres Real-Time</text>
+      </g>
+
+      <!-- Step Ready for Pickup (Groomer) -->
+      <g transform="translate(935, 800)" filter="url(#shadow)">
+        <rect x="-100" y="-22" width="200" height="44" rx="10" fill="#DCFCE7" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-6" class="node-title">Tandai: SIAP DIJEMPUT</text>
+        <text x="0" y="10" class="node-desc">Anabul Wangi Dipindahkan ke Lobi</text>
+      </g>
+
+      <!-- Step Penyerahan &amp; Kasir Selesai (Kasir) -->
+      <g transform="translate(1305, 800)" filter="url(#shadow)">
+        <rect x="-105" y="-24" width="210" height="48" rx="10" fill="#FFFFFF" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="-8" class="node-title">Serah Terima &amp; POS Kasir</text>
+        <text x="0" y="8" class="node-desc">Cetak Nota Fisik &amp; Tandai COMPLETED</text>
+      </g>
+
+      <!-- Step Selesai (End) -->
+      <g transform="translate(1305, 930)" filter="url(#shadow)">
+        <rect x="-70" y="-18" width="140" height="36" rx="18" fill="#1E1B22" stroke="#1E1B22" stroke-width="2" />
+        <text x="0" y="0" fill="#FFFFFF" class="node-title">SELESAI (END)</text>
+      </g>
+
+      <!-- FLOW CONNECTING LINES -->
+      <!-- Start -> Step 1 -->
+      <line x1="195" y1="108" x2="195" y2="138" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Step 1 -> Decision Anabul -->
+      <line x1="195" y1="182" x2="195" y2="222" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Decision Anabul -> No -> Form Daftar -->
+      <path d="M 105 250 L 80 250 L 80 310" class="flow-line" marker-end="url(#arrow)" />
+      <text x="90" y="242" class="label-no">Tidak</text>
+
+      <!-- Form Daftar -> Step 3 -->
+      <path d="M 80 350 L 80 390 L 100 390" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Decision Anabul -> Yes -> Step 3 -->
+      <line x1="195" y1="278" x2="195" y2="368" class="flow-line" marker-end="url(#arrow)" />
+      <text x="202" y="315" class="label-yes">Ya</text>
+
+      <!-- Step 3 -> Cek Kuota (Sistem) -->
+      <line x1="290" y1="390" x2="475" y2="390" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Cek Kuota -> Penuh (No) -> Kembali ke Step 3 -->
+      <path d="M 565 362 L 565 330 L 195 330 L 195 368" class="flow-line" stroke="#DC2626" marker-end="url(#arrow-red)" />
+      <text x="380" y="322" class="label-no">Slot Penuh (Pilih Jam Lain)</text>
+
+      <!-- Cek Kuota -> Ada (Yes) -> Kunci Kuota -->
+      <line x1="565" y1="418" x2="565" y2="468" class="flow-line" marker-end="url(#arrow-green)" />
+      <text x="572" y="445" class="label-yes">Tersedia</text>
+
+      <!-- Kunci Kuota -> Buka Gateway (Pelanggan) -->
+      <line x1="460" y1="490" x2="295" y2="490" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Gateway -> Decision Bayar -->
+      <line x1="195" y1="512" x2="195" y2="562" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Bayar Gagal -> Lepas Kuota -->
+      <path d="M 105 590 L 40 590 L 40 450 L 565 450" class="flow-line" stroke="#DC2626" marker-end="url(#arrow-red)" />
+      <text x="45" y="520" class="label-no">Gagal / Timeout (Lepas Kuota)</text>
+
+      <!-- Bayar Sukses -> Terbitkan Resi (Sistem) -->
+      <line x1="285" y1="590" x2="460" y2="590" class="flow-line" marker-end="url(#arrow-green)" />
+      <text x="350" y="582" class="label-yes">Sukses Lunas</text>
+
+      <!-- Terbitkan Resi -> Antrean Groomer &amp; Decision Pelanggan -->
+      <line x1="670" y1="590" x2="835" y2="590" class="flow-line" marker-end="url(#arrow)" />
+      <path d="M 565 612 L 565 650 L 195 650 L 195 672" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Decision Reschedule/Cancel -> Yes -> Refund -->
+      <line x1="285" y1="700" x2="465" y2="700" class="flow-line" marker-end="url(#arrow)" />
+      <text x="350" y="692" class="label-yes">Ingin Batal</text>
+
+      <!-- Groomer Ambil Antrean -> Micro-steps -->
+      <line x1="935" y1="612" x2="935" y2="676" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Micro-steps -> Live Tracker Ter-update -->
+      <path d="M 830 700 L 710 700 L 710 778" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Micro-steps -> Siap Dijemput -->
+      <line x1="935" y1="724" x2="935" y2="778" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Siap Jemput -> Live Tracker (Pemilik) &amp; Kasir -->
+      <path d="M 835 800 L 675 800" class="flow-line" marker-end="url(#arrow)" />
+      <line x1="1035" y1="800" x2="1200" y2="800" class="flow-line" marker-end="url(#arrow)" />
+
+      <!-- Kasir Selesai -> Selesai (End) -->
+      <line x1="1305" y1="824" x2="1305" y2="912" class="flow-line" marker-end="url(#arrow)" />
+    
+</svg>
